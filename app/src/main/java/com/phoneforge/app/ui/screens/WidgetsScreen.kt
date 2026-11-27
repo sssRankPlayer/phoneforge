@@ -1,13 +1,19 @@
 package com.phoneforge.app.ui.screens
 
+import android.Manifest
 import android.content.Context
+import android.content.Intent
+import android.hardware.camera2.CameraCharacteristics
+import android.hardware.camera2.CameraManager
 import android.media.AudioManager
+import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -26,6 +32,7 @@ import androidx.compose.ui.unit.dp
 fun WidgetsScreen() {
     val context = LocalContext.current
     var soundEnabled by remember { mutableStateOf(true) }
+    var flashlightEnabled by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -37,8 +44,21 @@ fun WidgetsScreen() {
 
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text("Часы и дата", style = MaterialTheme.typography.titleMedium)
-                Text("Быстрый виджет для главного экрана")
+                Text("Фонарик", style = MaterialTheme.typography.titleMedium)
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Включить вспышку")
+                    Switch(
+                        checked = flashlightEnabled,
+                        onCheckedChange = { enabled ->
+                            flashlightEnabled = enabled
+                            toggleFlashlight(context, enabled)
+                        }
+                    )
+                }
             }
         }
 
@@ -69,9 +89,25 @@ fun WidgetsScreen() {
 
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text("Быстрые действия", style = MaterialTheme.typography.titleMedium)
-                Text("Фонарик, Wi-Fi, Bluetooth и режим Не беспокоить будут добавлены в следующих версиях")
+                Text("Быстрые настройки", style = MaterialTheme.typography.titleMedium)
+                Text("Открыть системные панели Wi-Fi, Bluetooth и режима Не беспокоить")
+
+                Button(onClick = {
+                    context.startActivity(Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY))
+                }) {
+                    Text("Wi-Fi и интернет")
+                }
             }
         }
     }
+}
+
+private fun toggleFlashlight(context: Context, enabled: Boolean) {
+    val cameraManager = context.getSystemService(Context.CAMERA_SERVICE) as CameraManager
+    val cameraId = cameraManager.cameraIdList.firstOrNull { id ->
+        cameraManager.getCameraCharacteristics(id)
+            .get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
+    } ?: return
+
+    cameraManager.setTorchMode(cameraId, enabled)
 }
