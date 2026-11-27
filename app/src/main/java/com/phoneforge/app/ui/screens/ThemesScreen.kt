@@ -8,16 +8,20 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.phoneforge.app.ui.theme.ThemeIO
 import com.phoneforge.app.ui.theme.ThemePreferences
 import com.phoneforge.app.ui.theme.ThemeProfile
 
@@ -26,6 +30,8 @@ fun ThemesScreen(
     preferences: ThemePreferences,
     onPreferencesChange: (ThemePreferences) -> Unit
 ) {
+    val context = LocalContext.current
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -83,6 +89,20 @@ fun ThemesScreen(
                     },
                     valueRange = 0f..32f
                 )
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Button(onClick = { ThemeIO.exportTheme(context, preferences) }) {
+                Text("Экспорт")
+            }
+
+            OutlinedButton(onClick = { ThemeIO.importTheme(context, onPreferencesChange) }) {
+                Text("Импорт")
             }
         }
     }
