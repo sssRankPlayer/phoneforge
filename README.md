@@ -1,26 +1,23 @@
 # PhoneForge
 
-PhoneForge — Android-приложение для кастомизации телефона **без root** в стиле **Material You / Material 3**.
+PhoneForge — Android-приложение для кастомизации телефона **без root** в стиле Material You.
 
 ## Возможности
 
 - Динамические цвета Material You из системных обоев
 - Светлая, тёмная и системная темы
 - Выбор акцентного цвета и стиля оформления
-- Профили тем: минимализм, пастель, неон, тёмный гейминг
+- Профили тем: «Минимализм», «Пастель», «Неон», «Тёмный гейминг»
 - Выбор обоев из галереи
-- Быстрые виджеты и настройки рабочего стола
-- Экспорт и импорт пользовательских тем в JSON
-- Поддержка Android 8+; полный Material You на Android 12+
+- Быстрые виджеты и карточки на главном экране
+- Импорт и экспорт настроек в JSON
+- Полностью No-Root: приложение не требует root-прав и не изменяет системные разделы
 
-## Технологии
+## Требования
 
-- Kotlin
-- Jetpack Compose
-- Material 3
-- ViewModel + StateFlow
-- DataStore
-- Coil
+- Android 8.0+
+- Для динамических цветов Material You рекомендуется Android 12+
+- Android Studio Ladybug или новее
 
 ## Сборка
 
@@ -28,20 +25,21 @@ PhoneForge — Android-приложение для кастомизации те
 ./gradlew assembleDebug
 ```
 
-Открой проект в Android Studio и запусти на устройстве или эмуляторе.
-
-## Структура
+APK будет создан в:
 
 ```text
-app/src/main/java/com/phoneforge/
-├── MainActivity.kt
-├── ui/
-│   ├── theme/
-│   └── screens/
-├── data/
-└── util/
+app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Лицензия
+## Архитектура
 
-MIT
+- Kotlin
+- Jetpack Compose
+- Material 3 / Material You
+- MVVM
+- DataStore для настроек
+- Coil для изображений
+
+## Безопасность
+
+PhoneForge работает только через публичные Android API и настройки устройства. Приложение не получает root-доступ, не модифицирует системные файлы и не отключает защиту Android.
