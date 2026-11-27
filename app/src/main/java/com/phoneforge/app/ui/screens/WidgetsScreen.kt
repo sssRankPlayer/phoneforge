@@ -1,11 +1,12 @@
 package com.phoneforge.app.ui.screens
 
-import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
+import android.net.wifi.WifiManager
+import android.os.Build
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,8 @@ fun WidgetsScreen() {
     val context = LocalContext.current
     var soundEnabled by remember { mutableStateOf(true) }
     var flashlightEnabled by remember { mutableStateOf(false) }
+    var wifiEnabled by remember { mutableStateOf(true) }
+    var bluetoothEnabled by remember { mutableStateOf(true) }
 
     Column(
         modifier = Modifier
@@ -89,13 +92,53 @@ fun WidgetsScreen() {
 
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text("Быстрые настройки", style = MaterialTheme.typography.titleMedium)
-                Text("Открыть системные панели Wi-Fi, Bluetooth и режима Не беспокоить")
+                Text("Wi-Fi", style = MaterialTheme.typography.titleMedium)
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Открыть настройки Wi-Fi")
+                    Switch(
+                        checked = wifiEnabled,
+                        onCheckedChange = { enabled ->
+                            wifiEnabled = enabled
+                            context.startActivity(Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY))
+                        }
+                    )
+                }
+            }
+        }
+
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text("Bluetooth", style = MaterialTheme.typography.titleMedium)
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Открыть настройки Bluetooth")
+                    Switch(
+                        checked = bluetoothEnabled,
+                        onCheckedChange = { enabled ->
+                            bluetoothEnabled = enabled
+                            context.startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+                        }
+                    )
+                }
+            }
+        }
+
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text("Не беспокоить", style = MaterialTheme.typography.titleMedium)
+                Text("Открывает системные настройки режима")
 
                 Button(onClick = {
-                    context.startActivity(Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY))
+                    context.startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
                 }) {
-                    Text("Wi-Fi и интернет")
+                    Text("Настроить")
                 }
             }
         }
