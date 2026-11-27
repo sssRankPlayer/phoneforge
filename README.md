@@ -12,17 +12,31 @@ PhoneForge — Android-приложение для кастомизации те
 - Икон-паки и системные значки
 - Быстрые переключатели: фонарик, звук, Wi-Fi, Bluetooth, Не беспокоить
 - Экспорт и импорт темы в JSON
-- Полностью No-Root: приложение не требует root-прав и не изменяет системные разделы
+- Полностью No-Root
 
-## Сборка
+## Запуск в Android Studio
+
+1. Открой Android Studio.
+2. Выбери **File → Open**.
+3. Открой папку `phoneforge`.
+4. Дождись завершения Gradle Sync.
+5. Нажми **Run ‘app’**.
+
+Если Android Studio предложит установить Gradle Wrapper, согласись — проект использует Gradle 8.9.
+
+## Сборка APK
 
 ```bash
-./gradlew assembleDebug
+gradle assembleDebug
+```
+
+APK появится в:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ## Автоматические релизы
-
-Создай тег и отправь его в GitHub:
 
 ```bash
 git tag v1.0.0
@@ -31,16 +45,6 @@ git push origin v1.0.0
 
 GitHub Actions соберёт APK и создаст Release с файлом `PhoneForge.apk`.
 
-## Архитектура
-
-- Kotlin
-- Jetpack Compose
-- Material 3 / Material You
-- MVVM
-- DataStore для настроек
-- Coil для изображений
-- kotlinx.serialization для экспорта и импорта тем
-
 ## Безопасность
 
-PhoneForge работает только через публичные Android API и настройки устройства. Приложение не получает root-доступ, не модифицирует системные файлы и не отключает защиту Android.
+PhoneForge работает только через публичные Android API. Приложение не получает root-доступ и не изменяет системные файлы.

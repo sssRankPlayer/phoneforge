@@ -1,10 +1,6 @@
 package com.phoneforge.app.ui.theme
 
 import android.content.Context
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.runtime.Composable
 import java.io.File
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
@@ -30,7 +26,8 @@ object ThemeIO {
             cornerRadius = preferences.cornerRadius
         )
 
-        val file = File(context.getExternalFilesDir(null), "phoneforge-theme.json")
+        val directory = context.getExternalFilesDir(null) ?: context.filesDir
+        val file = File(directory, "phoneforge-theme.json")
         file.writeText(json.encodeToString(theme))
     }
 
@@ -38,7 +35,8 @@ object ThemeIO {
         context: Context,
         onImported: (ThemePreferences) -> Unit
     ) {
-        val file = File(context.getExternalFilesDir(null), "phoneforge-theme.json")
+        val directory = context.getExternalFilesDir(null) ?: context.filesDir
+        val file = File(directory, "phoneforge-theme.json")
 
         if (!file.exists()) return
 
