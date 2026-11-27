@@ -71,7 +71,9 @@ fun PhoneForgeApp(
                 )
             }
             composable("wallpapers") {
-                WallpapersScreen()
+                WallpapersScreen(
+                    onWallpaperColorsApplied = onPreferencesChange
+                )
             }
             composable("icons") {
                 IconPacksScreen()

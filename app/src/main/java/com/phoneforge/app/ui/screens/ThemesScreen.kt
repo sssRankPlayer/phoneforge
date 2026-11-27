@@ -31,6 +31,23 @@ import com.phoneforge.app.ui.theme.ThemeIO
 import com.phoneforge.app.ui.theme.ThemePreferences
 import com.phoneforge.app.ui.theme.ThemeProfile
 
+private data class PresetTheme(
+    val name: String,
+    val profile: ThemeProfile,
+    val palette: ColorPalette,
+    val darkTheme: Boolean,
+    val cornerRadius: Float
+)
+
+private val presetThemes = listOf(
+    PresetTheme("Чистый свет", ThemeProfile.MINIMAL, ColorPalette.MATERIAL_YOU, false, 24f),
+    PresetTheme("Мягкая пастель", ThemeProfile.PASTEL, ColorPalette.SUNSET, false, 28f),
+    PresetTheme("Ночной неон", ThemeProfile.NEON, ColorPalette.CYBER, true, 20f),
+    PresetTheme("Лесной вечер", ThemeProfile.MINIMAL, ColorPalette.FOREST, true, 16f),
+    PresetTheme("Геймерский тёмный", ThemeProfile.GAMING, ColorPalette.CYBER, true, 8f),
+    PresetTheme("Океанский минимализм", ThemeProfile.MINIMAL, ColorPalette.OCEAN, false, 32f)
+)
+
 @Composable
 fun ThemesScreen(
     preferences: ThemePreferences,
@@ -47,7 +64,35 @@ fun ThemesScreen(
     ) {
         Text("Оформление", style = MaterialTheme.typography.headlineMedium)
 
-        Text("Профиль", style = MaterialTheme.typography.titleMedium)
+        Text("Готовые темы", style = MaterialTheme.typography.titleMedium)
+
+        presetThemes.forEach { preset ->
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text(preset.name, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = "${preset.palette.displayName} • ${if (preset.darkTheme) "Тёмная" else "Светлая"}",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+
+                    Button(onClick = {
+                        onPreferencesChange(
+                            ThemePreferences(
+                                profile = preset.profile,
+                                palette = preset.palette,
+                                darkTheme = preset.darkTheme,
+                                dynamicColors = false,
+                                cornerRadius = preset.cornerRadius
+                            )
+                        )
+                    }) {
+                        Text("Применить")
+                    }
+                }
+            }
+        }
+
+        Text("Свои настройки", style = MaterialTheme.typography.titleMedium)
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ThemeProfile.entries.forEach { profile ->
@@ -60,8 +105,6 @@ fun ThemesScreen(
                 )
             }
         }
-
-        Text("Цветовая палитра", style = MaterialTheme.typography.titleMedium)
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ColorPalette.entries.forEach { palette ->

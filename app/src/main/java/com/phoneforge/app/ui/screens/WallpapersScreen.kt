@@ -1,5 +1,6 @@
 package com.phoneforge.app.ui.screens
 
+import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -26,9 +27,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.phoneforge.app.ui.theme.ThemePreferences
 
 @Composable
-fun WallpapersScreen() {
+fun WallpapersScreen(
+    onWallpaperColorsApplied: (ThemePreferences) -> Unit
+) {
     val context = LocalContext.current
     var selectedWallpaper by remember { mutableStateOf<Uri?>(null) }
 
@@ -47,7 +51,7 @@ fun WallpapersScreen() {
         Text("Обои", style = MaterialTheme.typography.headlineMedium)
 
         Text(
-            text = "Выбери изображение из галереи. На Android 12+ Material You может использовать его цвета для динамической темы системы.",
+            text = "Выбери изображение из галереи. Material You может использовать его цвета для динамической темы на Android 12+.",
             style = MaterialTheme.typography.bodyLarge
         )
 
@@ -61,15 +65,25 @@ fun WallpapersScreen() {
 
         selectedWallpaper?.let { uri ->
             Card(modifier = Modifier.fillMaxWidth()) {
-                AsyncImage(
-                    model = uri,
-                    contentDescription = "Выбранные обои",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(16f / 10f)
-                        .clip(RoundedCornerShape(20.dp))
-                )
+                Column(modifier = Modifier.padding(16.dp)) {
+                    AsyncImage(
+                        model = uri,
+                        contentDescription = "Выбранные обои",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(16f / 10f)
+                            .clip(RoundedCornerShape(20.dp))
+                    )
+
+                    Button(onClick = {
+                        onWallpaperColorsApplied(
+                            ThemePreferences(dynamicColors = true)
+                        )
+                    }) {
+                        Text("Применить цвета Material You")
+                    }
+                }
             }
         }
     }
