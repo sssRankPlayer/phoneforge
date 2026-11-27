@@ -11,16 +11,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-private val LightColors = lightColorScheme(
-    primary = Color(0xFF6750A4),
-    secondary = Color(0xFF625B71),
-    tertiary = Color(0xFF7D5260)
+private fun lightScheme(palette: ColorPalette) = lightColorScheme(
+    primary = Color(palette.primary),
+    secondary = Color(palette.secondary),
+    tertiary = Color(palette.tertiary)
 )
 
-private val DarkColors = darkColorScheme(
-    primary = Color(0xFFD0BCFF),
-    secondary = Color(0xFFCCC2DC),
-    tertiary = Color(0xFFEFB8C8)
+private fun darkScheme(palette: ColorPalette) = darkColorScheme(
+    primary = Color(palette.primary),
+    secondary = Color(palette.secondary),
+    tertiary = Color(palette.tertiary)
 )
 
 @Composable
@@ -36,8 +36,8 @@ fun PhoneForgeTheme(
             if (darkTheme) dynamicDarkColorScheme(context)
             else dynamicLightColorScheme(context)
         }
-        darkTheme -> DarkColors
-        else -> LightColors
+        darkTheme -> darkScheme(preferences.palette)
+        else -> lightScheme(preferences.palette)
     }
 
     MaterialTheme(

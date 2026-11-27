@@ -6,6 +6,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material.icons.filled.Widgets
+import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -21,6 +22,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.phoneforge.app.ui.screens.HomeScreen
+import com.phoneforge.app.ui.screens.IconPacksScreen
 import com.phoneforge.app.ui.screens.ThemesScreen
 import com.phoneforge.app.ui.screens.WallpapersScreen
 import com.phoneforge.app.ui.screens.WidgetsScreen
@@ -71,6 +73,9 @@ fun PhoneForgeApp(
             composable("wallpapers") {
                 WallpapersScreen()
             }
+            composable("icons") {
+                IconPacksScreen()
+            }
             composable("widgets") {
                 WidgetsScreen()
             }
@@ -86,5 +91,6 @@ enum class BottomDestination(
     Home("home", "Главная", Icons.Filled.Home),
     Themes("themes", "Темы", Icons.Filled.Palette),
     Wallpapers("wallpapers", "Обои", Icons.Filled.Wallpaper),
+    Icons("icons", "Иконки", Icons.Outlined.Apps),
     Widgets("widgets", "Виджеты", Icons.Filled.Widgets)
 }

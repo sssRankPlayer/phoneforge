@@ -19,8 +19,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.phoneforge.app.ui.theme.ColorPalette
 import com.phoneforge.app.ui.theme.ThemeIO
 import com.phoneforge.app.ui.theme.ThemePreferences
 import com.phoneforge.app.ui.theme.ThemeProfile
@@ -51,6 +53,20 @@ fun ThemesScreen(
                         onPreferencesChange(preferences.copy(profile = profile))
                     },
                     label = { Text(profile.displayName) }
+                )
+            }
+        }
+
+        Text("Цветовая палитра", style = MaterialTheme.typography.titleMedium)
+
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ColorPalette.entries.forEach { palette ->
+                FilterChip(
+                    selected = preferences.palette == palette,
+                    onClick = {
+                        onPreferencesChange(preferences.copy(palette = palette))
+                    },
+                    label = { Text(palette.displayName) }
                 )
             }
         }
